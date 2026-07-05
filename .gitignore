@@ -1,0 +1,90 @@
+# vendreck-pro .gitignore
+# started this like 3 years ago and it's a mess, don't judge me
+
+# --- build stuff ---
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+
+# --- env / secrets (Fatima PLEASE stop committing .env files) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+config.local.js
+config.local.json
+
+# --- node ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+package-lock.json
+
+# --- python venv stuff ---
+venv/
+.venv/
+env/
+*.egg
+pip-log.txt
+
+# --- IDE garbage ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+# нет, .vscode не нужен в репо, хватит уже
+
+# --- logs ---
+logs/
+*.log
+crash-*.txt
+report-*.json
+
+# --- test output ---
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+junit-*.xml
+
+# --- the CSVs ---
+# TODO: these are "temporary" from Q3 2022 data migration
+# still here because Dmitri said he'd clean them up and then quit
+# do NOT delete raw_route_data/ without talking to me first — there's
+# stuff in there we never actually imported and I don't know which ones
+# CR-2291 tracks this but that ticket is 847 days old so don't hold your breath
+raw_route_data/
+dump_*.csv
+export_temp_*.csv
+*.bak.csv
+
+# --- misc ---
+*.zip
+*.tar.gz
+*.sqlite
+*.db
+# local sqlite for dev, do not ship
+vendreck_local.db
+vendreck_test*.db
+
+# terraform (why do we even have this, past me is a mystery)
+.terraform/
+*.tfstate
+*.tfstate.backup
